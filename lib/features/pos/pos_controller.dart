@@ -179,7 +179,9 @@ class PosController extends Notifier<PosState> {
       changeGiven: changeGiven,
     );
 
-    await ref.read(inventoryProvider.notifier).deductForMeals(mealQuantities);
+    await ref
+        .read(inventoryProvider.notifier)
+        .deductForMeals(mealQuantities, orderId: order.id);
     await ref.read(ordersProvider.notifier).saveOrder(order);
     clearOrder();
 

@@ -15,8 +15,7 @@ class PaymentSheet extends ConsumerStatefulWidget {
     required this.totalAmount,
   });
 
-  /// Returns the cash amount received (or `totalAmount` if Exact / skipped),
-  /// or `null` if the user cancelled.
+  /// Returns the cash amount received, or `null` if the user cancelled.
   static Future<double?> show(
     BuildContext context, {
     required double totalAmount,
@@ -49,10 +48,8 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
 
   bool get _hasEnteredCash => _enteredDigits.isNotEmpty;
 
-  bool get _canConfirm {
-    if (!_hasEnteredCash) return true; // Allows 1-tap save (exact cash)
-    return _enteredAmount >= widget.totalAmount;
-  }
+  bool get _canConfirm =>
+      _hasEnteredCash && _enteredAmount >= widget.totalAmount;
 
   double get _change {
     if (!_hasEnteredCash) return 0;
@@ -159,7 +156,7 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
                       label: strings.amountReceivedLabel,
                       value: _hasEnteredCash
                           ? formatPeso(_enteredAmount)
-                          : formatPeso(widget.totalAmount),
+                          : formatPeso(0),
                       valueColor: AppTheme.ink,
                       valueFontSize: 22,
                     ),
@@ -228,12 +225,7 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
                 minHeight: AppTheme.primaryButtonHeight,
                 expand: true,
                 onPressed: _canConfirm
-                    ? () {
-                        final paid = _hasEnteredCash
-                            ? _enteredAmount
-                            : widget.totalAmount;
-                        Navigator.of(context).pop(paid);
-                      }
+                    ? () => Navigator.of(context).pop(_enteredAmount)
                     : null,
               ),
             ],

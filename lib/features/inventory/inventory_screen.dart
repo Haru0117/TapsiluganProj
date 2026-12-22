@@ -8,6 +8,7 @@ import '../../core/widgets/labeled_action_button.dart';
 import '../../data/models/inventory_item.dart';
 import '../../data/repositories/repository_providers.dart';
 import 'inventory_item_form_sheet.dart';
+import 'inventory_transactions_screen.dart';
 import 'stock_adjust_sheet.dart';
 
 class InventoryScreen extends ConsumerWidget {
@@ -31,6 +32,21 @@ class InventoryScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(strings.inventoryTitle),
         actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: AppTheme.spacingXs),
+            child: LabeledActionButton(
+              label: strings.stockLogButton,
+              icon: Icons.receipt_long_outlined,
+              variant: ActionButtonVariant.outlined,
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const InventoryTransactionsScreen(),
+                  ),
+                );
+              },
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: AppTheme.spacingSm),
             child: LabeledActionButton(

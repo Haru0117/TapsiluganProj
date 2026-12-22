@@ -38,6 +38,10 @@ void main() {
       await tester.tap(find.text('Complete Order'));
       await tester.pumpAndSettle();
 
+      // Amount Received should default to ₱0 (not pre-filled with ₱95)
+      expect(find.text('₱95'), findsOneWidget); // Only Amount Due shows ₱95
+      expect(find.text('₱0'), findsNWidgets(2)); // Amount Received & Change
+
       await tester.tap(find.text('₱100'));
       await tester.pumpAndSettle();
       expect(find.text('₱5'), findsOneWidget);
